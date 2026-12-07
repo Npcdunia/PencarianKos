@@ -199,6 +199,36 @@ export default function HomeScreen() {
         />
       </View>
 
+      <Pressable
+        onPress={() => router.push("/")}
+        style={{
+          flexDirection: "row",
+          alignItems: "center",
+          justifyContent: "center",
+          backgroundColor: colors.favoriteBackground,
+          padding: 12,
+          borderRadius: 10,
+          marginBottom: 10,
+        }}
+      >
+        <Ionicons
+          name="bookmark"
+          size={20}
+          color={colors.favoriteText}
+        />
+
+        <Text
+          style={{
+            color: colors.favoriteText,
+            fontWeight: "bold",
+            marginLeft: 8,
+          }}
+        >
+          Kos Favorit ({kosTersimpan.length})
+        </Text>
+      </Pressable>
+
+
       {/* Filter Harga */}
       <View style={{ marginBottom: 12 }}>
         <Text

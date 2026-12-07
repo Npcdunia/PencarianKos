@@ -33,7 +33,6 @@ export default function LoginScreen() {
       setLoading(true);
       setError(null);
       await signIn(email, password);
-      // Tidak perlu router.replace: guard di _layout otomatis memindahkan ke Home.
     } catch (e) {
       setError(e instanceof Error ? e.message : "Gagal masuk.");
     } finally {
