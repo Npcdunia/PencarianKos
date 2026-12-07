@@ -33,7 +33,19 @@
           "imageWidth": 76
         }
       ],
-      "expo-secure-store"
+      "expo-secure-store",
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "KosFinder memerlukan lokasi Anda untuk membantu mencari kos di sekitar Anda."
+        }
+      ],
+      [
+        "expo-sensors",
+        {
+          "motionPermission": "KosFinder memakai sensor gerak agar daftar kos dapat dimuat ulang dengan menggoyangkan HP."
+        }
+      ]
     ],
     "experiments": {
       "typedRoutes": true,

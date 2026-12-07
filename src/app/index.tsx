@@ -1,10 +1,11 @@
-
+import * as Haptics from "expo-haptics";
 import { useRouter } from "expo-router";
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 
 import {
   ActivityIndicator,
   FlatList,
+  Platform,
   Pressable,
   Text,
   TextInput,
@@ -14,6 +15,7 @@ import {
 import { Ionicons } from "@expo/vector-icons";
 import { useFavorit } from "../Context/FavoritContext";
 import { useTheme } from "../Context/ThemeContext";
+import { useShake } from "../hooks/useShake";
 import { useKosSupabase } from "../hooks/usekosSupabase";
 import { parseHarga, saringKos } from "../services/filterKos";
 import { ubahKeKos } from "../services/kosAdepter";
@@ -51,6 +53,16 @@ export default function HomeScreen() {
     error,
     muatKos,
   } = useKosSupabase();
+
+  // Goyangkan HP -> getar singkat + muat ulang data kos dari Supabase.
+  const handleShake = useCallback(() => {
+    Haptics.notificationAsync(
+      Haptics.NotificationFeedbackType.Success
+    ).catch(() => {});
+    muatKos();
+  }, [muatKos]);
+
+  useShake(handleShake);
 
   const daftarKos = useMemo(
     () => ubahKeKos(dataSupabase),
@@ -199,6 +211,19 @@ export default function HomeScreen() {
           Lokasi Saya
         </Text>
       </Pressable>
+
+      {Platform.OS !== "web" && (
+        <Text
+          style={{
+            color: colors.secondaryText,
+            fontSize: 12,
+            textAlign: "center",
+            marginBottom: 12,
+          }}
+        >
+          💡 Goyangkan HP untuk memuat ulang daftar kos
+        </Text>
+      )}
 
       {/* Search Bar */}
       <View
@@ -610,7 +635,12 @@ export default function HomeScreen() {
                 </Pressable>
 
                 <Pressable
-                  onPress={() => toggleMarkah(item.id)}
+                  onPress={() => {
+                    Haptics.impactAsync(
+                      Haptics.ImpactFeedbackStyle.Light
+                    ).catch(() => {});
+                    toggleMarkah(item.id);
+                  }}
                   accessibilityRole="button"
                   accessibilityLabel={
                     sudahDisimpan
