@@ -1,3 +1,4 @@
+
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { Stack } from "expo-router";
 import * as SplashScreen from "expo-splash-screen";
@@ -37,20 +38,27 @@ function AppNavigator() {
   const prosesLogout = async () => {
     try {
       await signOut();
-      // Tidak perlu router.replace: guard di bawah otomatis ke halaman login.
+      // Guard otomatis mengarahkan pengguna ke halaman login.
     } catch (e) {
       const pesan = e instanceof Error ? e.message : "Gagal keluar.";
-      if (Platform.OS === "web") window.alert(pesan);
-      else Alert.alert("Gagal keluar", pesan);
+
+      if (Platform.OS === "web") {
+        window.alert(pesan);
+      } else {
+        Alert.alert("Gagal keluar", pesan);
+      }
     }
   };
 
   const konfirmasiLogout = () => {
     if (Platform.OS === "web") {
-      // Alert.alert tidak berfungsi di web, pakai confirm bawaan browser.
-      if (window.confirm("Yakin ingin keluar dari akun?")) prosesLogout();
+      // Alert.alert tidak berfungsi di web.
+      if (window.confirm("Yakin ingin keluar dari akun?")) {
+        prosesLogout();
+      }
       return;
     }
+
     Alert.alert("Keluar", "Yakin ingin keluar dari akun?", [
       { text: "Batal", style: "cancel" },
       { text: "Keluar", style: "destructive", onPress: prosesLogout },
@@ -64,6 +72,7 @@ function AppNavigator() {
         headerTintColor: colors.text,
         headerTitleStyle: { color: colors.text },
         contentStyle: { backgroundColor: colors.background },
+
         headerRight: () => (
           <View style={{ flexDirection: "row", alignItems: "center" }}>
             <Pressable
@@ -79,7 +88,11 @@ function AppNavigator() {
               accessibilityLabel="Ganti tema aplikasi"
             >
               <Text
-                style={{ color: colors.text, fontWeight: "600", fontSize: 13 }}
+                style={{
+                  color: colors.text,
+                  fontWeight: "600",
+                  fontSize: 13,
+                }}
               >
                 {isDark ? "☀️ Terang" : "🌙 Gelap"}
               </Text>
@@ -99,7 +112,11 @@ function AppNavigator() {
                 accessibilityLabel="Keluar dari akun"
               >
                 <Text
-                  style={{ color: "#FFFFFF", fontWeight: "600", fontSize: 13 }}
+                  style={{
+                    color: "#FFFFFF",
+                    fontWeight: "600",
+                    fontSize: 13,
+                  }}
                 >
                   Keluar
                 </Text>
@@ -111,16 +128,44 @@ function AppNavigator() {
     >
       {/* Hanya bisa diakses jika SUDAH login */}
       <Stack.Protected guard={isLoggedIn}>
-        <Stack.Screen name="index" options={{ title: "Pencarian Kos" }} />
-        <Stack.Screen name="explore" options={{ title: "Jelajahi Kos" }} />
-        <Stack.Screen name="favorit" options={{ title: "Kos Favorit" }} />
-        <Stack.Screen name="detail" options={{ title: "Detail Kos" }} />
+        <Stack.Screen
+          name="index"
+          options={{ title: "Pencarian Kos" }}
+        />
+
+        <Stack.Screen
+          name="explore"
+          options={{ title: "Jelajahi Kos" }}
+        />
+
+        <Stack.Screen
+          name="favorit"
+          options={{ title: "Kos Favorit" }}
+        />
+
+        <Stack.Screen
+          name="detail"
+          options={{ title: "Detail Kos" }}
+        />
+
+        {/* Halaman akses lokasi pengguna */}
+        <Stack.Screen
+          name="location"
+          options={{ title: "Lokasi Saya" }}
+        />
       </Stack.Protected>
 
       {/* Hanya bisa diakses jika BELUM login */}
       <Stack.Protected guard={!isLoggedIn}>
-        <Stack.Screen name="login" options={{ title: "Masuk" }} />
-        <Stack.Screen name="register" options={{ title: "Daftar" }} />
+        <Stack.Screen
+          name="login"
+          options={{ title: "Masuk" }}
+        />
+
+        <Stack.Screen
+          name="register"
+          options={{ title: "Daftar" }}
+        />
       </Stack.Protected>
     </Stack>
   );

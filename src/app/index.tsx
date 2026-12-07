@@ -168,6 +168,38 @@ export default function HomeScreen() {
         </Text>
       </Pressable>
 
+      {/* Tombol Lokasi Saya */}
+      <Pressable
+        onPress={() => router.push("/location")}
+        style={{
+          flexDirection: "row",
+          alignItems: "center",
+          justifyContent: "center",
+          backgroundColor: colors.favoriteBackground,
+          padding: 12,
+          borderRadius: 10,
+          marginBottom: 15,
+        }}
+        accessibilityRole="button"
+        accessibilityLabel="Buka halaman lokasi saya"
+      >
+        <Ionicons
+          name="location-outline"
+          size={20}
+          color={colors.favoriteText}
+        />
+
+        <Text
+          style={{
+            color: colors.favoriteText,
+            fontWeight: "bold",
+            marginLeft: 8,
+          }}
+        >
+          Lokasi Saya
+        </Text>
+      </Pressable>
+
       {/* Search Bar */}
       <View
         style={{
